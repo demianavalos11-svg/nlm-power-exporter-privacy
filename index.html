@@ -3,135 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy · Power Exporter &amp; Workspace for NotebookLM</title>
+<title>Power Exporter &amp; Workspace for NotebookLM — Chrome extension</title>
+<meta name="description" content="Chrome extension for Google NotebookLM: archive your chats locally, organize notebooks in folders and export to Markdown, Word, Excel, Anki and Obsidian. 100% local.">
 <style>
-  body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1f2328}
-  h1{font-size:1.7rem;margin-bottom:.2rem} h2{margin-top:2rem;font-size:1.2rem;border-bottom:1px solid #d0d7de;padding-bottom:.3rem}
-  .muted{color:#59636e;font-size:.9rem} nav a{margin-right:1rem} code{background:#f2f4f6;padding:.1em .35em;border-radius:4px}
-  td,th{border:1px solid #d0d7de;padding:.4rem .6rem;text-align:left;vertical-align:top} table{border-collapse:collapse;width:100%;font-size:.95rem}
+  :root{--fg:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#1a56db;--bg:#fff;--card:#f6f8fa}
+  *{box-sizing:border-box} body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+  main{max-width:50rem;margin:0 auto;padding:2.5rem 1.1rem 4rem}
+  h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem} h2{font-size:1.3rem;margin:2.4rem 0 .6rem}
+  .lead{font-size:1.1rem;color:var(--muted)} .muted{color:var(--muted);font-size:.92rem}
+  nav a{margin-right:1rem;color:var(--accent)} a{color:var(--accent)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem} @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
+  .card h3{margin:.1rem 0 .4rem} .price{font-size:1.5rem;font-weight:700} ul{padding-left:1.2rem;margin:.4rem 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.65rem 1.1rem;border-radius:8px;font-weight:600;margin-top:.6rem}
+  footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+  hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
 </style>
 </head>
 <body>
+<main>
 <nav><a href="#en">English</a><a href="#es">Español</a></nav>
 
-<!-- ============================== ENGLISH ============================== -->
+<!-- ================= ENGLISH ================= -->
 <section id="en">
-<h1>Privacy Policy</h1>
-<p class="muted">Power Exporter &amp; Workspace for NotebookLM (“the extension”) · Last updated: December 11, 2026</p>
+  <h1>Power Exporter &amp; Workspace for NotebookLM</h1>
+  <p class="lead">A Chrome extension that adds a small toolbar to Google NotebookLM so you can keep, organize and export your work — without sending anything to a server.</p>
 
-<p>The short version: <strong>your notebooks, chats, folders and prompts stay on your computer.</strong> We run no server, we have no accounts, and the extension contains no analytics, ads or trackers. The only time it contacts the internet on its own is to check a Pro license key with our payment provider.</p>
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Never lose a chat:</strong> conversations are archived automatically on your computer (you can turn this off).</li>
+    <li><strong>Export</strong> a whole chat or a single answer, keeping tables, math and citations.</li>
+    <li><strong>Organize</strong> notebooks in folders and filter the notebook grid.</li>
+    <li><strong>Prompt library</strong> and <strong>search</strong> across all your archived chats.</li>
+  </ul>
 
-<h2>1. What the extension stores (locally, on your device only)</h2>
-<ul>
-  <li><strong>Chat archive</strong>: the questions and answers of the NotebookLM chats you open, saved in your browser’s IndexedDB so you do not lose them. You can turn this off in the extension (“auto-save”) and delete any chat or the whole archive at any time.</li>
-  <li><strong>Folders, prompt library and interface preferences</strong>: saved in <code>chrome.storage.local</code>.</li>
-  <li><strong>License data</strong> (only if you activate Pro): your license key, a random activation id and the date of the last check.</li>
-</ul>
-<p>None of this is sent to us or to anyone else. Uninstalling the extension deletes it.</p>
+  <h2>Plans</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>Automatic local chat archive</li>
+        <li>Export to Markdown, plain text or clipboard</li>
+        <li>3 folders · 5 saved prompts</li>
+        <li>Search (top 5 results)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <div class="price">$4.99 <span class="muted">/ month</span></div>
+      <ul>
+        <li>Word (.docx, with real equations), Excel (.xlsx), Anki flashcards, Obsidian-ready .zip</li>
+        <li>“Copy for another AI”</li>
+        <li>Full backup of chats, folders and prompts</li>
+        <li>Unlimited folders and prompts</li>
+        <li>Use it on up to 2 of your browsers</li>
+      </ul>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_WQ5D1YBzhoc8pXjvnlAHJFBRfLtsvCBvNFRs83k24Fo">Get Pro</a>
+      <p class="muted">Payments are processed securely by Polar. After purchase you receive a license key to paste into the extension. Free features never stop working.</p>
+    </div>
+  </div>
 
-<h2>2. What the extension reads</h2>
-<p>On <code>notebooklm.google.com</code> and <code>notebook.google.com</code> the extension reads the page you are looking at (notebook titles, chat messages and their citations) only to show its own buttons, to export what you ask it to export and to keep your local archive. It does not read other sites and does not modify your notebooks or sources.</p>
+  <h2>Private by design</h2>
+  <p>No account, no analytics, no ads. Your notebooks and chats stay on your device. The only network call is the Pro license check, which sends the license key and a random device label — never your content. Read the full <a href="privacy.html">privacy policy</a>.</p>
 
-<h2>3. The only network traffic: Pro license check</h2>
-<p>If you buy and activate Pro, the extension’s background service sends the following to <code>api.polar.sh</code> (the license API of <a href="https://polar.sh">Polar</a>, our payment processor and merchant of record) when you activate, deactivate, open the popup and about every 12 hours:</p>
-<table>
-  <tr><th>Data</th><th>Why</th></tr>
-  <tr><td>Your license key</td><td>To confirm it is valid.</td></tr>
-  <tr><td>Our public organization id</td><td>Polar needs it to find the key.</td></tr>
-  <tr><td>A device label like “NLM Power-Exporter · Chrome 1a2b3c4d” (random, not linked to you)</td><td>So you can recognize your activations. Limits the number of devices per key.</td></tr>
-  <tr><td>The activation id Polar returned</td><td>To re-check or release that activation.</td></tr>
-</table>
-<p>Like any web request, this also reveals your IP address to Polar. No notebook content, chat text, folder name, prompt or browsing data is ever included. The extension works fully offline for Free features; Pro keeps working for up to 72 hours without contact.</p>
-<p>Payments are handled entirely by Polar on its own checkout page: we never see your card details. Polar processes your email and payment data under <a href="https://polar.sh/legal/privacy">its own privacy policy</a>.</p>
-
-<h2>4. What we do <em>not</em> do</h2>
-<ul>
-  <li>No analytics, telemetry, crash reporting, advertising or fingerprinting.</li>
-  <li>No selling, sharing or transferring of user data to third parties (apart from the license check above).</li>
-  <li>No remote code: all code ships inside the extension.</li>
-  <li>No use of your data for credit, lending or any purpose unrelated to the extension’s single purpose: exporting and organizing your NotebookLM content.</li>
-</ul>
-
-<h2>5. Permissions, in plain words</h2>
-<table>
-  <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>Save your folders, prompts, preferences and the chat archive on your device (chats can be large).</td></tr>
-  <tr><td><code>alarms</code></td><td>Re-check the Pro license about twice a day.</td></tr>
-  <tr><td>Access to notebooklm.google.com / notebook.google.com</td><td>Show the extension’s interface and read the chat you want to export.</td></tr>
-  <tr><td>Access to api.polar.sh</td><td>The license check described in section 3.</td></tr>
-</table>
-
-<h2>6. Your control</h2>
-<p>You can delete a chat’s archive, the whole archive, folders and prompts from inside the extension, export a full backup, deactivate your license (this releases the device on Polar), or uninstall the extension to remove everything stored locally. Data held by Polar (your purchase) can be managed in its customer portal.</p>
-
-<h2>7. Children</h2>
-<p>The extension is not directed at children under 13 and does not knowingly collect data from anyone.</p>
-
-<h2>8. Changes</h2>
-<p>If this policy changes, the new version will be published at this address with a new date.</p>
-
-<h2>9. Contact</h2>
-<p>Demian Technology · <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a></p>
+  <h2>Support</h2>
+  <p>Questions or problems? Write to <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Manage or cancel a subscription at any time from the <a href="https://polar.sh/nlm-power-exporter/portal">customer portal</a>.</p>
 </section>
 
-<hr style="margin:3rem 0">
+<hr>
 
-<!-- ============================== ESPAÑOL ============================== -->
+<!-- ================= ESPAÑOL ================= -->
 <section id="es" lang="es">
-<h1>Política de privacidad</h1>
-<p class="muted">Power Exporter y Workspace para NotebookLM (“la extensión”) · Última actualización: 11 de diciembre de 2026</p>
+  <h1>Power Exporter y Workspace para NotebookLM</h1>
+  <p class="lead">Una extensión de Chrome que agrega una pequeña barra a Google NotebookLM para que guardes, organices y exportes tu trabajo — sin enviar nada a ningún servidor.</p>
 
-<p>En corto: <strong>tus cuadernos, chats, carpetas y prompts se quedan en tu computadora.</strong> No tenemos servidor, ni cuentas, y la extensión no incluye analítica, publicidad ni rastreadores. La única vez que se conecta a internet por su cuenta es para comprobar una clave de licencia Pro con nuestro proveedor de pagos.</p>
+  <h2>Qué hace</h2>
+  <ul>
+    <li><strong>No pierdas un chat:</strong> las conversaciones se archivan solas en tu computadora (podés desactivarlo).</li>
+    <li><strong>Exportá</strong> un chat completo o una sola respuesta, con tablas, fórmulas y citas.</li>
+    <li><strong>Organizá</strong> los cuadernos en carpetas y filtrá la cuadrícula.</li>
+    <li><strong>Biblioteca de prompts</strong> y <strong>búsqueda</strong> en todos tus chats archivados.</li>
+  </ul>
 
-<h2>1. Qué guarda la extensión (solo en tu dispositivo)</h2>
-<ul>
-  <li><strong>Archivo de chats</strong>: las preguntas y respuestas de los chats de NotebookLM que abrís, guardadas en el IndexedDB de tu navegador para que no las pierdas. Podés desactivarlo en la extensión (“guardado automático”) y borrar un chat o todo el archivo cuando quieras.</li>
-  <li><strong>Carpetas, biblioteca de prompts y preferencias</strong>: se guardan en <code>chrome.storage.local</code>.</li>
-  <li><strong>Datos de licencia</strong> (solo si activás Pro): tu clave, un identificador de activación aleatorio y la fecha de la última comprobación.</li>
-</ul>
-<p>Nada de esto se envía a nosotros ni a nadie más. Al desinstalar la extensión se borra.</p>
+  <h2>Planes</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Gratis</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>Archivo local automático de chats</li>
+        <li>Exportar a Markdown, texto plano o portapapeles</li>
+        <li>3 carpetas · 5 prompts guardados</li>
+        <li>Búsqueda (5 resultados)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <div class="price">$4.99 <span class="muted">/ mes</span></div>
+      <ul>
+        <li>Word (.docx, con ecuaciones reales), Excel (.xlsx), tarjetas Anki, .zip para Obsidian</li>
+        <li>“Copiar para otra IA”</li>
+        <li>Copia de seguridad completa de chats, carpetas y prompts</li>
+        <li>Carpetas y prompts ilimitados</li>
+        <li>Usala en hasta 2 de tus navegadores</li>
+      </ul>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_WQ5D1YBzhoc8pXjvnlAHJFBRfLtsvCBvNFRs83k24Fo">Obtener Pro</a>
+      <p class="muted">Los pagos los procesa Polar de forma segura. Tras la compra recibís una clave de licencia para pegar en la extensión. Las funciones gratis nunca dejan de funcionar.</p>
+    </div>
+  </div>
 
-<h2>2. Qué lee la extensión</h2>
-<p>En <code>notebooklm.google.com</code> y <code>notebook.google.com</code> lee la página que estás viendo (títulos de cuadernos, mensajes del chat y sus citas) solo para mostrar sus botones, exportar lo que le pedís y mantener tu archivo local. No lee otros sitios ni modifica tus cuadernos o fuentes.</p>
+  <h2>Privada por diseño</h2>
+  <p>Sin cuenta, sin analítica, sin anuncios. Tus cuadernos y chats se quedan en tu dispositivo. La única llamada de red es la comprobación de licencia Pro, que envía la clave y una etiqueta de dispositivo aleatoria — nunca tu contenido. Leé la <a href="privacy.html#es">política de privacidad</a> completa.</p>
 
-<h2>3. El único tráfico de red: comprobación de licencia Pro</h2>
-<p>Si comprás y activás Pro, el servicio en segundo plano de la extensión envía lo siguiente a <code>api.polar.sh</code> (la API de licencias de <a href="https://polar.sh">Polar</a>, nuestro procesador de pagos y merchant of record) al activar, desactivar, abrir el popup y cada ~12 horas:</p>
-<table>
-  <tr><th>Dato</th><th>Para qué</th></tr>
-  <tr><td>Tu clave de licencia</td><td>Confirmar que es válida.</td></tr>
-  <tr><td>Nuestro identificador público de organización</td><td>Polar lo necesita para encontrar la clave.</td></tr>
-  <tr><td>Una etiqueta de dispositivo como “NLM Power-Exporter · Chrome 1a2b3c4d” (aleatoria, no te identifica)</td><td>Para que reconozcas tus activaciones y para limitar los dispositivos por clave.</td></tr>
-  <tr><td>El identificador de activación que devolvió Polar</td><td>Volver a comprobar o liberar esa activación.</td></tr>
-</table>
-<p>Como toda petición web, esto también muestra tu dirección IP a Polar. Nunca se incluye contenido de cuadernos, texto de chats, nombres de carpetas, prompts ni historial de navegación. Las funciones Free funcionan totalmente sin conexión; Pro sigue funcionando hasta 72 horas sin contacto.</p>
-<p>Los pagos los gestiona Polar en su propia página: nosotros nunca vemos los datos de tu tarjeta. Polar trata tu email y datos de pago según <a href="https://polar.sh/legal/privacy">su propia política de privacidad</a>.</p>
-
-<h2>4. Lo que <em>no</em> hacemos</h2>
-<ul>
-  <li>Nada de analítica, telemetría, reportes de errores, publicidad ni huellas digitales.</li>
-  <li>No vendemos, compartimos ni transferimos datos de usuarios a terceros (salvo la comprobación de licencia indicada).</li>
-  <li>Sin código remoto: todo el código viene dentro de la extensión.</li>
-  <li>No usamos tus datos para crédito, préstamos ni para nada ajeno al único propósito de la extensión: exportar y organizar tu contenido de NotebookLM.</li>
-</ul>
-
-<h2>5. Permisos, en palabras simples</h2>
-<table>
-  <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>Guardar en tu dispositivo carpetas, prompts, preferencias y el archivo de chats (pueden ser grandes).</td></tr>
-  <tr><td><code>alarms</code></td><td>Volver a comprobar la licencia Pro unas dos veces al día.</td></tr>
-  <tr><td>Acceso a notebooklm.google.com / notebook.google.com</td><td>Mostrar la interfaz de la extensión y leer el chat que querés exportar.</td></tr>
-  <tr><td>Acceso a api.polar.sh</td><td>La comprobación de licencia de la sección 3.</td></tr>
-</table>
-
-<h2>6. Tu control</h2>
-<p>Podés borrar el archivo de un chat, todo el archivo, carpetas y prompts desde la propia extensión, exportar una copia de seguridad completa, desactivar tu licencia (libera el dispositivo en Polar) o desinstalar la extensión para eliminar todo lo guardado localmente. Los datos que tiene Polar (tu compra) los gestionás en su portal de clientes.</p>
-
-<h2>7. Menores</h2>
-<p>La extensión no está dirigida a menores de 13 años y no recopila datos de nadie a sabiendas.</p>
-
-<h2>8. Cambios</h2>
-<p>Si esta política cambia, la nueva versión se publicará en esta misma dirección con una nueva fecha.</p>
-
-<h2>9. Contacto</h2>
-<p>Demian Technology · <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a></p>
+  <h2>Soporte</h2>
+  <p>¿Dudas o problemas? Escribí a <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Podés gestionar o cancelar tu suscripción cuando quieras desde el <a href="https://polar.sh/nlm-power-exporter/portal">portal de clientes</a>.</p>
 </section>
+
+<footer class="muted">
+  © 2026 Demian Technology. Not affiliated with, endorsed by, or sponsored by Google. NotebookLM is a trademark of Google LLC. · No afiliada, respaldada ni patrocinada por Google.
+</footer>
+</main>
 </body>
 </html>
