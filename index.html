@@ -1,128 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power Exporter &amp; Workspace for NotebookLM — Chrome extension</title>
-<meta name="description" content="Chrome extension for Google NotebookLM: archive your chats locally, organize notebooks in folders and export to Markdown, Word, Excel, Anki and Obsidian. 100% local.">
+<title>Power Exporter for Gemini Notebook &amp; NotebookLM — Word, PDF &amp; Anki cloze (Chrome extension)</title>
+<meta name="description" content="Chrome extension for Gemini Notebook &amp; NotebookLM: Word/PDF reports with cover and index, Anki cloze flashcards, folders and local chat search. 100% local. Try Pro free.">
+<meta property="og:title" content="Power Exporter for Gemini Notebook &amp; NotebookLM">
+<meta property="og:description" content="Word/PDF reports with cover and index, Anki cloze, folders and local chat search. 100% local.">
+<meta property="og:image" content="https://demianavalos11-svg.github.io/nlm-power-exporter-privacy/export-bar.png">
 <style>
-  :root{--fg:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#1a56db;--bg:#fff;--card:#f6f8fa}
+  :root{--fg:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#1a56db;--accent-fg:#fff;--bg:#fff;--card:#f6f8fa;--ok:#116329}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#6ea8fe;--accent-fg:#0b1b3a;--bg:#0d1117;--card:#161b22;--ok:#7ee787}}
   *{box-sizing:border-box} body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
-  main{max-width:50rem;margin:0 auto;padding:2.5rem 1.1rem 4rem}
-  h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem} h2{font-size:1.3rem;margin:2.4rem 0 .6rem}
-  .lead{font-size:1.1rem;color:var(--muted)} .muted{color:var(--muted);font-size:.92rem}
-  nav a{margin-right:1rem;color:var(--accent)} a{color:var(--accent)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem} @media(max-width:640px){.cols{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
-  .card h3{margin:.1rem 0 .4rem} .price{font-size:1.5rem;font-weight:700} ul{padding-left:1.2rem;margin:.4rem 0}
-  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.65rem 1.1rem;border-radius:8px;font-weight:600;margin-top:.6rem}
+  main{max-width:56rem;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+  header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{font-weight:700} .lang{display:flex;gap:.3rem}
+  .lang button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:.25rem .7rem;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+  h1{font-size:2.1rem;line-height:1.2;margin:1.6rem 0 .6rem} h2{font-size:1.35rem;margin:2.6rem 0 .7rem}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:40rem} .muted{color:var(--muted);font-size:.92rem}
+  a{color:var(--accent)} ul{padding-left:1.2rem;margin:.4rem 0}
+  html[data-lang="en"] [data-l="es"],html[data-lang="es"] [data-l="en"]{display:none!important}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;padding:.7rem 1.3rem;border-radius:10px;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+  .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center} @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .hero img{width:100%;max-width:19rem;height:auto;border:1px solid var(--line);border-radius:14px;justify-self:center}
+  .cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem} @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  .card h3{margin:.1rem 0 .4rem;font-size:1.08rem}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem} @media(max-width:760px){.plans{grid-template-columns:1fr}}
+  .plan{position:relative;display:flex;flex-direction:column}
+  .plan.best{border:2px solid var(--accent)}
+  .plan .tag{position:absolute;top:-.8rem;left:1rem;background:var(--accent);color:var(--accent-fg);font-size:.78rem;font-weight:700;padding:.1rem .7rem;border-radius:999px}
+  .price{font-size:1.7rem;font-weight:800} .plan .btn{margin-top:auto;text-align:center}
+  .plan ul{margin-bottom:1rem}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;overflow:auto;font-size:.86rem}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start} @media(max-width:760px){.shots{grid-template-columns:1fr}}
+  .shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.93rem;margin:.6rem 0}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--card)} table.cmp td:first-child{font-weight:600;white-space:nowrap}
+  .tbl{overflow-x:auto} @media(max-width:700px){table.cmp td:first-child{white-space:normal}}
+  details.faq{border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.55rem 0;background:var(--card)}
+  details.faq summary{cursor:pointer;font-weight:600} details.faq p{margin:.6rem 0 .2rem}
   footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
-  hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#en">English</a><a href="#es">Español</a></nav>
-
-<!-- ================= ENGLISH ================= -->
-<section id="en">
-  <h1>Power Exporter &amp; Workspace for NotebookLM</h1>
-  <p class="lead">A Chrome extension that adds a small toolbar to Google NotebookLM so you can keep, organize and export your work — without sending anything to a server.</p>
-
-  <h2>What it does</h2>
-  <ul>
-    <li><strong>Never lose a chat:</strong> conversations are archived automatically on your computer (you can turn this off).</li>
-    <li><strong>Export</strong> a whole chat or a single answer, keeping tables, math and citations.</li>
-    <li><strong>Organize</strong> notebooks in folders and filter the notebook grid.</li>
-    <li><strong>Prompt library</strong> and <strong>search</strong> across all your archived chats.</li>
-  </ul>
-
-  <h2>Plans</h2>
-  <div class="cols">
-    <div class="card">
-      <h3>Free</h3>
-      <div class="price">$0</div>
-      <ul>
-        <li>Automatic local chat archive</li>
-        <li>Export to Markdown, plain text or clipboard</li>
-        <li>3 folders · 5 saved prompts</li>
-        <li>Search (top 5 results)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Pro</h3>
-      <div class="price">$4.99 <span class="muted">/ month</span></div>
-      <ul>
-        <li>Word (.docx, with real equations), Excel (.xlsx), Anki flashcards, Obsidian-ready .zip</li>
-        <li>“Copy for another AI”</li>
-        <li>Full backup of chats, folders and prompts</li>
-        <li>Unlimited folders and prompts</li>
-        <li>Use it on up to 2 of your browsers</li>
-      </ul>
-      <a class="btn" href="https://buy.polar.sh/polar_cl_WQ5D1YBzhoc8pXjvnlAHJFBRfLtsvCBvNFRs83k24Fo">Get Pro</a>
-      <p class="muted">Payments are processed securely by Polar. After purchase you receive a license key to paste into the extension. Free features never stop working.</p>
-    </div>
+<header class="top">
+  <span class="brand">Power Exporter</span>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-set="en" aria-pressed="true">English</button>
+    <button type="button" data-set="es" aria-pressed="false">Español</button>
   </div>
+</header>
 
-  <h2>Private by design</h2>
-  <p>No account, no analytics, no ads. Your notebooks and chats stay on your device. The only network call is the Pro license check, which sends the license key and a random device label — never your content. Read the full <a href="privacy.html">privacy policy</a>.</p>
-
-  <h2>Support</h2>
-  <p>Questions or problems? Write to <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Manage or cancel a subscription at any time from the <a href="https://polar.sh/nlm-power-exporter/portal">customer portal</a>.</p>
+<section class="hero">
+  <div>
+    <h1><span data-l="en">Power Exporter for Gemini Notebook &amp; NotebookLM</span><span data-l="es">Power Exporter para Gemini Notebook y NotebookLM</span></h1>
+    <p class="lead" data-l="en">Turn any Gemini Notebook / NotebookLM chat into a Word or PDF report with cover and index, Anki cloze flashcards or an Obsidian package — and never lose a chat again. Everything runs on your computer.</p>
+    <p class="lead" data-l="es">Convertí cualquier chat de Gemini Notebook / NotebookLM en un informe Word o PDF con portada e índice, tarjetas Anki cloze o un paquete para Obsidian — y no pierdas nunca un chat. Todo corre en tu computadora.</p>
+    <div class="cta">
+      <a class="btn" id="cws" href="__CWS_URL__"><span data-l="en">Add to Chrome — Free</span><span data-l="es">Agregar a Chrome — Gratis</span></a>
+      <a class="btn ghost" href="#plans"><span data-l="en">See plans</span><span data-l="es">Ver planes</span></a>
+    </div>
+    <p class="muted" data-l="en">Free forever for the basics · Try Pro free: your first 3 Pro exports (Word + Report mode, PDF, Anki cloze, Obsidian) are on us — no card, no account.</p>
+    <p class="muted" data-l="es">Gratis para lo básico · Probá Pro gratis: tus primeras 3 exportaciones Pro (Word + Modo informe, PDF, Anki cloze, Obsidian) van por nuestra cuenta — sin tarjeta, sin cuenta.</p>
+  </div>
+  <img src="export-bar.png" width="328" height="740" alt="The Power Exporter toolbar on a notebook chat: Markdown, Text, Word, PDF, Excel, Report mode, Anki and Obsidian export">
 </section>
 
-<hr>
+<h2 data-l="en">Four things other exporters don't do</h2>
+<h2 data-l="es">Cuatro cosas que otros exportadores no hacen</h2>
+<div class="grid">
+  <div class="card"><h3 data-l="en">Report mode</h3><h3 data-l="es">Modo informe</h3>
+    <p data-l="en">Word and PDF with a cover page, a clickable table of contents, page numbers and sources — ready to hand in or share.</p>
+    <p data-l="es">Word y PDF con portada, índice con enlaces, números de página y fuentes — listo para entregar o compartir.</p></div>
+  <div class="card"><h3 data-l="en">Anki cloze</h3><h3 data-l="es">Anki cloze</h3>
+    <p data-l="en">Bold key terms in an answer become fill-in-the-blank cards (<code>{{c1::…}}</code>), with the section title as context.</p>
+    <p data-l="es">Los términos en negrita de una respuesta se vuelven tarjetas de completar (<code>{{c1::…}}</code>), con el título de la sección como contexto.</p></div>
+  <div class="card"><h3 data-l="en">Board</h3><h3 data-l="es">Tablero</h3>
+    <p data-l="en">Pin the answers that matter into a board and export that selection as one clean document.</p>
+    <p data-l="es">Fijá las respuestas importantes en un tablero y exportá esa selección como un solo documento limpio.</p></div>
+  <div class="card"><h3 data-l="en">Prompt chains</h3><h3 data-l="es">Cadenas de prompts</h3>
+    <p data-l="en">Save a sequence of prompts and run it step by step in the chat box — the same workflow, every notebook.</p>
+    <p data-l="es">Guardá una secuencia de prompts y ejecutala paso a paso en el chat — el mismo flujo en cada cuaderno.</p></div>
+</div>
 
-<!-- ================= ESPAÑOL ================= -->
-<section id="es" lang="es">
-  <h1>Power Exporter y Workspace para NotebookLM</h1>
-  <p class="lead">Una extensión de Chrome que agrega una pequeña barra a Google NotebookLM para que guardes, organices y exportes tu trabajo — sin enviar nada a ningún servidor.</p>
+<h2 data-l="en">What Pro adds</h2><h2 data-l="es">Qué suma Pro</h2>
+<div class="grid">
+  <div class="card"><h3 data-l="en">APA 7 &amp; IEEE reports</h3><h3 data-l="es">Informes APA 7 e IEEE</h3>
+    <p data-l="en">Pick the layout in Report mode, for Word and PDF: Executive (cover + contents), APA 7 (title page, double spacing, running page number, references) or IEEE (numbered sections, reference list; single column).</p>
+    <p data-l="es">Elegí el formato en el Modo informe, para Word y PDF: Ejecutivo (portada + índice), APA 7 (página de título, doble espacio, número de página corrido, referencias) o IEEE (secciones numeradas, lista de referencias; una sola columna).</p></div>
+  <div class="card"><h3 data-l="en">Obsidian in one click</h3><h3 data-l="es">Obsidian en un clic</h3>
+    <p data-l="en">Opens a new note in your vault (front matter included) through an <code>obsidian://</code> link. If the note is too long for a link, the full Markdown is copied for you to paste. Needs Obsidian installed.</p>
+    <p data-l="es">Abre una nota nueva en tu bóveda (con front matter) mediante un enlace <code>obsidian://</code>. Si la nota es demasiado larga para un enlace, se copia el Markdown completo para que lo pegues. Requiere tener Obsidian instalado.</p></div>
+  <div class="card"><h3 data-l="en">Anki cloze, native import</h3><h3 data-l="es">Anki cloze, importación nativa</h3>
+    <p data-l="en">One file, no field mapping: the header tells Anki the note type, columns and tags. Basic question/answer cards are included too.</p>
+    <p data-l="es">Un archivo, sin mapear campos: el encabezado le indica a Anki el tipo de nota, las columnas y las etiquetas. También incluye tarjetas básicas de pregunta/respuesta.</p></div>
+  <div class="card"><h3 data-l="en">Longer prompt chains</h3><h3 data-l="es">Cadenas de prompts más largas</h3>
+    <p data-l="en">Free runs the first 3 steps of a chain; Pro runs up to 20, plus unlimited folders, prompts and board, 50 search results and a full backup.</p>
+    <p data-l="es">Gratis ejecuta los 3 primeros pasos de una cadena; Pro hasta 20, además de carpetas, prompts y tablero ilimitados, 50 resultados de búsqueda y copia de seguridad completa.</p></div>
+  <div class="card"><h3 data-l="en">Up to 3 browsers</h3><h3 data-l="es">Hasta 3 navegadores</h3>
+    <p data-l="en">Annual and Lifetime licenses can be active on up to 3 of your browsers at once (for example home and work). You can free a slot from the extension at any time.</p>
+    <p data-l="es">Las licencias Anual y De por vida pueden estar activas en hasta 3 de tus navegadores a la vez (por ejemplo casa y trabajo). Podés liberar un lugar desde la extensión cuando quieras.</p></div>
+</div>
 
-  <h2>Qué hace</h2>
-  <ul>
-    <li><strong>No pierdas un chat:</strong> las conversaciones se archivan solas en tu computadora (podés desactivarlo).</li>
-    <li><strong>Exportá</strong> un chat completo o una sola respuesta, con tablas, fórmulas y citas.</li>
-    <li><strong>Organizá</strong> los cuadernos en carpetas y filtrá la cuadrícula.</li>
-    <li><strong>Biblioteca de prompts</strong> y <strong>búsqueda</strong> en todos tus chats archivados.</li>
-  </ul>
+<h2 data-l="en">See the output</h2><h2 data-l="es">Mirá el resultado</h2>
+<div class="shots">
+  <figure style="margin:0"><img src="word-report.png" width="660" height="640" loading="lazy" alt="A report exported to Word: paragraphs with citations, equations, a table and a numbered list">
+    <figcaption data-l="en">A real .docx exported by the extension (rendered here with LibreOffice): equations, table, numbered list and citations.</figcaption>
+    <figcaption data-l="es">Un .docx real exportado por la extensión (renderizado acá con LibreOffice): ecuaciones, tabla, lista numerada y citas.</figcaption></figure>
+  <figure style="margin:0"><pre><code>#separator:tab
+#html:true
+#notetype:Cloze
+#columns:Text	Back Extra	Tags
+#tags column:3
+The {{c1::nucleus}} stores the genetic material of the cell.	Cell biology	notebooklm</code></pre>
+    <figcaption data-l="en">The real file the Anki cloze export writes: Anki reads the note type, fields and tags from the header, so File → Import needs no mapping (Anki 2.1.54 or newer).</figcaption>
+    <figcaption data-l="es">El archivo real que escribe la exportación Anki cloze: Anki lee el tipo de nota, los campos y las etiquetas del encabezado, así que Archivo → Importar no pide mapeo (Anki 2.1.54 o más nuevo).</figcaption></figure>
+</div>
 
-  <h2>Planes</h2>
-  <div class="cols">
-    <div class="card">
-      <h3>Gratis</h3>
-      <div class="price">$0</div>
-      <ul>
-        <li>Archivo local automático de chats</li>
-        <li>Exportar a Markdown, texto plano o portapapeles</li>
-        <li>3 carpetas · 5 prompts guardados</li>
-        <li>Búsqueda (5 resultados)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Pro</h3>
-      <div class="price">$4.99 <span class="muted">/ mes</span></div>
-      <ul>
-        <li>Word (.docx, con ecuaciones reales), Excel (.xlsx), tarjetas Anki, .zip para Obsidian</li>
-        <li>“Copiar para otra IA”</li>
-        <li>Copia de seguridad completa de chats, carpetas y prompts</li>
-        <li>Carpetas y prompts ilimitados</li>
-        <li>Usala en hasta 2 de tus navegadores</li>
-      </ul>
-      <a class="btn" href="https://buy.polar.sh/polar_cl_WQ5D1YBzhoc8pXjvnlAHJFBRfLtsvCBvNFRs83k24Fo">Obtener Pro</a>
-      <p class="muted">Los pagos los procesa Polar de forma segura. Tras la compra recibís una clave de licencia para pegar en la extensión. Las funciones gratis nunca dejan de funcionar.</p>
-    </div>
+<h2 id="plans" data-l="en">Plans</h2><h2 id="plans-es" data-l="es">Planes</h2>
+<div class="plans">
+  <div class="card plan">
+    <h3 data-l="en">Pro Monthly</h3><h3 data-l="es">Pro Mensual</h3>
+    <div class="price">$4.99 <span class="muted"><span data-l="en">/ month</span><span data-l="es">/ mes</span></span></div>
+    <ul>
+      <li data-l="en">Word, PDF, Excel, Anki, Obsidian, Report mode</li><li data-l="es">Word, PDF, Excel, Anki, Obsidian, Modo informe</li>
+      <li data-l="en">Unlimited folders, prompts and board</li><li data-l="es">Carpetas, prompts y tablero ilimitados</li>
+      <li data-l="en">Cancel any time</li><li data-l="es">Cancelás cuando quieras</li>
+    </ul>
+    <a class="btn" href="https://buy.polar.sh/polar_cl_WQ5D1YBzhoc8pXjvnlAHJFBRfLtsvCBvNFRs83k24Fo"><span data-l="en">Get Pro Monthly</span><span data-l="es">Obtener Pro Mensual</span></a>
   </div>
+  <div class="card plan best">
+    <span class="tag"><span data-l="en">Best Value</span><span data-l="es">Mejor precio</span></span>
+    <h3 data-l="en">Pro Annual</h3><h3 data-l="es">Pro Anual</h3>
+    <div class="price">$29 <span class="muted"><span data-l="en">/ year</span><span data-l="es">/ año</span></span></div>
+    <ul>
+      <li data-l="en">Everything in Monthly</li><li data-l="es">Todo lo del plan mensual</li>
+      <li data-l="en">About 50% cheaper than paying monthly</li><li data-l="es">Cerca de 50 % más barato que pagar por mes</li>
+      <li data-l="en">Use it on up to 3 of your browsers</li><li data-l="es">Usala en hasta 3 de tus navegadores</li>
+    </ul>
+    <a class="btn" data-plan href="https://buy.polar.sh/polar_cl_jV3zcufiEqjzgayaJKU04JdFNBBsnXRLCYxf10k0XPs"><span data-l="en">Get Pro Annual</span><span data-l="es">Obtener Pro Anual</span></a>
+  </div>
+  <div class="card plan">
+    <h3 data-l="en">Pro Lifetime</h3><h3 data-l="es">Pro De por vida</h3>
+    <div class="price">$49 <span class="muted"><span data-l="en">once</span><span data-l="es">una vez</span></span></div>
+    <ul>
+      <li data-l="en">Everything in Pro, pay once</li><li data-l="es">Todo Pro, pagás una vez</li>
+      <li data-l="en">No renewals</li><li data-l="es">Sin renovaciones</li>
+      <li data-l="en">Use it on up to 3 of your browsers</li><li data-l="es">Usala en hasta 3 de tus navegadores</li>
+    </ul>
+    <a class="btn" data-plan href="https://buy.polar.sh/polar_cl_PjZiCgFLTyHydQsovKHeHXd3YdD13SRojH94Y1Q2z0y"><span data-l="en">Get Lifetime</span><span data-l="es">Obtener De por vida</span></a>
+  </div>
+</div>
+<p class="muted" data-l="en"><strong>Free</strong> always includes: automatic local chat archive, Markdown / text / clipboard export, 3 folders, 5 saved prompts and search. Payments are processed securely by Polar; after purchase you receive a license key to paste into the extension.</p>
+<p class="muted" data-l="es"><strong>Gratis</strong> incluye siempre: archivo local automático de chats, exportar a Markdown / texto / portapapeles, 3 carpetas, 5 prompts guardados y búsqueda. Los pagos los procesa Polar de forma segura; tras la compra recibís una clave de licencia para pegar en la extensión.</p>
 
-  <h2>Privada por diseño</h2>
-  <p>Sin cuenta, sin analítica, sin anuncios. Tus cuadernos y chats se quedan en tu dispositivo. La única llamada de red es la comprobación de licencia Pro, que envía la clave y una etiqueta de dispositivo aleatoria — nunca tu contenido. Leé la <a href="privacy.html#es">política de privacidad</a> completa.</p>
+<h2 data-l="en">Private by design</h2><h2 data-l="es">Privada por diseño</h2>
+<p data-l="en">No account, no analytics, no ads. Your notebooks and chats stay on your device. The only network call is the Pro license check, which sends the license key and a random device label — never your content. Read the full <a href="privacy.html">privacy policy</a>.</p>
+<p data-l="es">Sin cuenta, sin analítica, sin anuncios. Tus cuadernos y chats se quedan en tu dispositivo. La única llamada de red es la comprobación de licencia Pro, que envía la clave y una etiqueta de dispositivo aleatoria — nunca tu contenido. Leé la <a href="privacy.html#es">política de privacidad</a> completa.</p>
 
-  <h2>Soporte</h2>
-  <p>¿Dudas o problemas? Escribí a <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Podés gestionar o cancelar tu suscripción cuando quieras desde el <a href="https://polar.sh/nlm-power-exporter/portal">portal de clientes</a>.</p>
-</section>
+<h2 id="privacy" data-l="en">Privacy &amp; permissions, side by side</h2><h2 id="privacy-es" data-l="es">Privacidad y permisos, punto por punto</h2>
+<p class="muted" data-l="en">Every row can be checked by you in a minute: <em>chrome://extensions</em> → Details, the store's "Privacy practices" tab, and your browser's network panel.</p>
+<p class="muted" data-l="es">Cada fila la podés comprobar vos en un minuto: <em>chrome://extensions</em> → Detalles, la pestaña "Prácticas de privacidad" de la tienda y el panel de red del navegador.</p>
+<div class="tbl"><table class="cmp">
+  <thead><tr><th><span data-l="en">Check</span><span data-l="es">Punto</span></th><th>Power Exporter</th><th><span data-l="en">What to look for in any extension</span><span data-l="es">Qué mirar en cualquier extensión</span></th></tr></thead>
+  <tbody>
+    <tr><td><span data-l="en">Permissions requested</span><span data-l="es">Permisos solicitados</span></td><td><span data-l="en">3: <code>storage</code>, <code>unlimitedStorage</code>, <code>alarms</code></span><span data-l="es">3: <code>storage</code>, <code>unlimitedStorage</code>, <code>alarms</code></span></td><td><span data-l="en">The shorter the list, the less it can do. Each one should match a feature.</span><span data-l="es">Cuanto más corta la lista, menos puede hacer. Cada permiso debería corresponder a una función.</span></td></tr>
+    <tr><td><span data-l="en">Sites it can read</span><span data-l="es">Sitios que puede leer</span></td><td><span data-l="en">Only notebooklm.google.com, notebook.google.com and api.polar.sh (Pro license check)</span><span data-l="es">Solo notebooklm.google.com, notebook.google.com y api.polar.sh (comprobación de licencia Pro)</span></td><td><span data-l="en">"All websites" access needs a clear reason for a tool built for one site.</span><span data-l="es">El acceso a "todos los sitios" necesita una razón clara en una herramienta pensada para un solo sitio.</span></td></tr>
+    <tr><td><span data-l="en">Tabs and browsing history</span><span data-l="es">Pestañas e historial</span></td><td><span data-l="en">No <code>tabs</code> or <code>history</code> permission</span><span data-l="es">Sin permiso de <code>tabs</code> ni de <code>history</code></span></td><td><span data-l="en">Look for <code>tabs</code>, <code>history</code> or <code>webRequest</code> in the permission list.</span><span data-l="es">Buscá <code>tabs</code>, <code>history</code> o <code>webRequest</code> en la lista de permisos.</span></td></tr>
+    <tr><td><span data-l="en">Remote code</span><span data-l="es">Código remoto</span></td><td><span data-l="en">None: all JavaScript ships inside the package; the extension pages only run their own scripts</span><span data-l="es">Ninguno: todo el JavaScript viaja dentro del paquete; las páginas de la extensión solo ejecutan sus propios scripts</span></td><td><span data-l="en">The store listing must answer "Remote code: no".</span><span data-l="es">La ficha de la tienda debe responder "Código remoto: no".</span></td></tr>
+    <tr><td><span data-l="en">Your chats and notebooks</span><span data-l="es">Tus chats y cuadernos</span></td><td><span data-l="en">Stay on your device (browser storage); never uploaded</span><span data-l="es">Quedan en tu dispositivo (almacenamiento del navegador); nunca se suben</span></td><td><span data-l="en">Check what the "Privacy practices" tab says is collected or transmitted.</span><span data-l="es">Revisá qué dice la pestaña "Prácticas de privacidad" sobre lo que se recopila o transmite.</span></td></tr>
+    <tr><td><span data-l="en">Account, analytics, ads</span><span data-l="es">Cuenta, analítica, anuncios</span></td><td><span data-l="en">No account, no analytics, no ads</span><span data-l="es">Sin cuenta, sin analítica, sin anuncios</span></td><td><span data-l="en">Open DevTools → Network while you use it and see where requests go.</span><span data-l="es">Abrí DevTools → Red mientras la usás y mirá a dónde van las peticiones.</span></td></tr>
+    <tr><td><span data-l="en">Network calls</span><span data-l="es">Llamadas de red</span></td><td><span data-l="en">Only the Pro license check to Polar: license key + random device label</span><span data-l="es">Solo la comprobación de licencia Pro con Polar: clave de licencia + etiqueta de dispositivo aleatoria</span></td><td><span data-l="en">Free features should keep working offline.</span><span data-l="es">Las funciones gratuitas deberían seguir funcionando sin conexión.</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 data-l="en">Questions</h2><h2 data-l="es">Preguntas frecuentes</h2>
+<details class="faq"><summary data-l="en">Is anything I export or chat about sent to a server?</summary><summary data-l="es">¿Se envía a algún servidor lo que exporto o converso?</summary>
+  <p data-l="en">No. Chats are archived in your browser and every export is built on your computer. The only request the extension makes is the Pro license check with Polar (license key and a random device label).</p>
+  <p data-l="es">No. Los chats se archivan en tu navegador y cada exportación se arma en tu computadora. La única petición que hace la extensión es la comprobación de licencia Pro con Polar (clave de licencia y una etiqueta de dispositivo aleatoria).</p></details>
+<details class="faq"><summary data-l="en">What is free, and how does the Pro trial work?</summary><summary data-l="es">¿Qué es gratis y cómo funciona la prueba de Pro?</summary>
+  <p data-l="en">Free keeps the local chat archive, Markdown / text / clipboard export, 3 folders, 5 saved prompts, search and a 10-answer board. Your first 3 Pro exports (Word, PDF, Anki cloze, Obsidian) are free with no card and no account; the counter lives in your browser, so clearing the extension's data resets it.</p>
+  <p data-l="es">Gratis mantiene el archivo local de chats, la exportación a Markdown / texto / portapapeles, 3 carpetas, 5 prompts guardados, la búsqueda y un tablero de 10 respuestas. Tus primeras 3 exportaciones Pro (Word, PDF, Anki cloze, Obsidian) son gratis, sin tarjeta y sin cuenta; el contador vive en tu navegador, así que borrar los datos de la extensión lo reinicia.</p></details>
+<details class="faq"><summary data-l="en">How do the Anki and Obsidian exports work?</summary><summary data-l="es">¿Cómo funcionan las exportaciones a Anki y Obsidian?</summary>
+  <p data-l="en">Anki: download the file and use File → Import; the header already sets note type, fields and tags (Anki 2.1.54 or newer). Obsidian: one click opens a new note in your vault; notes too long for a link are copied to the clipboard instead, and if the clipboard is blocked a .md file is downloaded.</p>
+  <p data-l="es">Anki: descargá el archivo y usá Archivo → Importar; el encabezado ya define tipo de nota, campos y etiquetas (Anki 2.1.54 o más nuevo). Obsidian: un clic abre una nota nueva en tu bóveda; si la nota es demasiado larga para un enlace se copia al portapapeles y, si el portapapeles está bloqueado, se descarga un archivo .md.</p></details>
+<details class="faq"><summary data-l="en">Which browsers and how many devices?</summary><summary data-l="es">¿Qué navegadores y cuántos dispositivos?</summary>
+  <p data-l="en">It is built for Chrome and Edge (and other Chromium browsers); a Firefox version is coming. Annual and Lifetime licenses work on up to 3 of your browsers at once, and you can deactivate one from the extension to use the license elsewhere.</p>
+  <p data-l="es">Está hecha para Chrome y Edge (y otros navegadores Chromium); la versión para Firefox viene en camino. Las licencias Anual y De por vida funcionan en hasta 3 de tus navegadores a la vez, y podés desactivar uno desde la extensión para usar la licencia en otro lado.</p></details>
+<details class="faq"><summary data-l="en">What if Gemini Notebook / NotebookLM changes its interface?</summary><summary data-l="es">¿Qué pasa si Gemini Notebook / NotebookLM cambia su interfaz?</summary>
+  <p data-l="en">The extension checks the page structure it relies on and shows a notice if something changed, with a one-click, personal-data-free report you can send to support. This is an independent tool, not affiliated with Google.</p>
+  <p data-l="es">La extensión verifica la estructura de la página en la que se apoya y muestra un aviso si algo cambió, con un reporte de un clic, sin datos personales, que podés enviar a soporte. Es una herramienta independiente, no afiliada a Google.</p></details>
+
+<h2 data-l="en">Support</h2><h2 data-l="es">Soporte</h2>
+<p data-l="en">Questions or problems? Write to <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Manage or cancel a subscription any time from the <a href="https://polar.sh/nlm-power-exporter/portal">customer portal</a>.</p>
+<p data-l="es">¿Dudas o problemas? Escribí a <a href="mailto:demianavalos11@gmail.com">demianavalos11@gmail.com</a>. Gestioná o cancelá tu suscripción cuando quieras desde el <a href="https://polar.sh/nlm-power-exporter/portal">portal de clientes</a>.</p>
 
 <footer class="muted">
-  © 2026 Demian Technology. Not affiliated with, endorsed by, or sponsored by Google. NotebookLM is a trademark of Google LLC. · No afiliada, respaldada ni patrocinada por Google.
+  © 2026 Demian Technology. Not affiliated with, endorsed by, or sponsored by Google. NotebookLM and Gemini are trademarks of Google LLC. · No afiliada, respaldada ni patrocinada por Google.
 </footer>
 </main>
+<noscript><p class="muted" style="text-align:center">Spanish version needs JavaScript · La versión en español necesita JavaScript.</p></noscript>
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l, remember) {
+    if (l !== 'en' && l !== 'es') l = 'en';
+    root.setAttribute('data-lang', l); root.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
+    if (remember) { try { localStorage.setItem('lang', l); } catch (e) {} }
+  }
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var hash = /#es\b/.test(location.hash) ? 'es' : null;
+  setLang(hash || saved || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'), false);
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set'), true); }); });
+  // Links that are not live yet (Chrome Web Store listing, annual/lifetime checkout) stay visibly disabled instead of 404-ing.
+  document.querySelectorAll('a[href^="__"]').forEach(function (a) { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.title = 'Coming soon'; });
+})();
+</script>
 </body>
 </html>
